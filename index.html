@@ -1,0 +1,265 @@
+    <title>ゴールド免許計算サイト</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 ゴールド免許計算サイト</h1>
+            <p>あなたがゴールド免許を取得できる時期を計算します</p>
+        </header>
+
+        <main>
+            <section class="calculator-section">
+                <h2>情報を入力してください</h2>
+                
+                <form id="licenseForm">
+                    <div class="form-group">
+                        <label for="birthday">誕生日</label>
+                        <input type="date" id="birthday" name="birthday" min="1900-01-01" max="2035-12-31" required>
+                        <small>免許証に記載されている誕生日を入力してください</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="licenseExpiry">現在の免許証の有効期限</label>
+                        <input type="date" id="licenseExpiry" name="licenseExpiry" min="2020-01-01" max="2100-12-31" required>
+                        <small>現在お持ちの免許証の有効期限を入力してください</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="currentLicenseColor">現在の免許証の色</label>
+                        <select id="currentLicenseColor" name="currentLicenseColor" required>
+                            <option value="">選択してください</option>
+                            <option value="green">グリーン免許（新規取得者）</option>
+                            <option value="blue-first">ブルー免許（初回更新者）</option>
+                            <option value="blue-general">ブルー免許（一般運転者）</option>
+                            <option value="blue-violation">ブルー免許（違反運転者）</option>
+                            <option value="gold">ゴールド免許（優良運転者）</option>
+                        </select>
+                        <small>現在お持ちの免許証の色と区分を選択してください</small>
+                        
+                        <div class="license-color-guide">
+                            <h4>🤔 どれを選べばいいかわからない方へ</h4>
+                            <div class="guide-content">
+                                <div class="guide-item">
+                                    <strong>🟢 グリーン免許：</strong> 
+                                    <span>免許を取得したばかりで、まだ一度も更新していない方</span>
+                                </div>
+                                <div class="guide-item">
+                                    <strong>🔵 ブルー免許（初回更新者）：</strong> 
+                                    <span>免許を取得してから初めての更新をした方、または2回目の更新をした方で軽微な違反が1回以下の方</span>
+                                </div>
+                                <div class="guide-item">
+                                    <strong>🔵 ブルー免許（一般運転者）：</strong> 
+                                    <span>免許歴5年以上で、過去5年間に軽微な違反が1回以下の方（更新時講習：一般運転者講習を受講）</span>
+                                </div>
+                                <div class="guide-item">
+                                    <strong>🔵 ブルー免許（違反運転者）：</strong> 
+                                    <span>過去5年間に軽微な違反を2回以上、または重い違反をした方（更新時講習：違反運転者講習を受講）</span>
+                                </div>
+                                <div class="guide-item">
+                                    <strong>🥇 ゴールド免許：</strong> 
+                                    <span>過去5年間無事故・無違反の優良運転者の方</span>
+                                </div>
+                            </div>
+                            <p class="guide-note">
+                                💡 <strong>わからない場合は：</strong> 免許証の色を確認し、最近受けた更新時講習の種類を思い出してください。<br>
+                                一般的には、ゴールド免許でなければ「ブルー免許（一般運転者）」を選択される方が多いです。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="licenseHistory">運転免許歴</label>
+                        <select id="licenseHistory" name="licenseHistory" required>
+                            <option value="">選択してください</option>
+                            <option value="under5">5年未満</option>
+                            <option value="over5">5年以上</option>
+                        </select>
+                        <small>運転免許を取得してからの年数を選択してください</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hasViolation">過去5年間の違反歴</label>
+                        <select id="hasViolation" name="hasViolation" required>
+                            <option value="">選択してください</option>
+                            <option value="none">無事故・無違反</option>
+                            <option value="minor-once">軽微な違反（3点以下）1回のみ</option>
+                            <option value="multiple">軽微な違反2回以上、または重い違反</option>
+                        </select>
+                        <small>次回更新時の起算日から過去5年間の違反状況を選択してください</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hasAccident">過去5年間の人身事故歴</label>
+                        <select id="hasAccident" name="hasAccident" required>
+                            <option value="">選択してください</option>
+                            <option value="none">人身事故なし</option>
+                            <option value="has">人身事故あり</option>
+                        </select>
+                        <small>過去5年間で人身事故（人的被害のある事故）の有無を選択してください。単独事故や物損事故は含みません。</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hasSeriousViolation">重大違反教唆幇助・道路外致死傷</label>
+                        <select id="hasSeriousViolation" name="hasSeriousViolation" required>
+                            <option value="">選択してください</option>
+                            <option value="none">なし</option>
+                            <option value="has">あり</option>
+                        </select>
+                        <small>重大違反教唆幇助（重大な交通違反をそそのかす・止めない行為）や道路外致死傷（私有地での人身事故）の有無を選択してください</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastViolation">最後に違反した日</label>
+                        <input type="date" id="lastViolation" name="lastViolation" min="1990-01-01" max="2030-12-31">
+                        <small>違反歴がある場合のみ入力してください。最新の違反日を入力してください</small>
+                    </div>
+
+                    <button type="submit" class="calculate-btn">計算する</button>
+                </form>
+            </section>
+
+            <section class="result-section" id="resultSection" style="display: none;">
+                <h2>計算結果</h2>
+                <div class="result-content">
+                    <div class="current-status">
+                        <h3>次回更新時の免許証の色</h3>
+                        <div class="license-color" id="nextLicenseColor"></div>
+                    </div>
+                    
+                    <div class="gold-timeline">
+                        <h3>ゴールド免許取得時期</h3>
+                        <div class="timeline-content" id="goldTimeline"></div>
+                    </div>
+                    
+                    <div class="explanation">
+                        <h3>計算根拠</h3>
+                        <div class="explanation-content" id="explanationContent"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div class="info-section-container">
+            <section class="info-section">
+                <div class="info-header">
+                    <h2>📚 免許証の区分と有効期間について</h2>
+                    <p class="info-subtitle">運転免許制度の詳細説明</p>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-card green-card">
+                        <div class="card-header">
+                            <h3>🟢 グリーン免許</h3>
+                            <span class="badge">新規取得者</span>
+                        </div>
+                        <div class="card-content">
+                            <p><strong>対象：</strong> 初回取得から3回目の誕生日前後1ヶ月で初回更新</p>
+                            <p><strong>有効期間：</strong> 3年</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card blue-card">
+                        <div class="card-header">
+                            <h3>🔵 ブルー免許</h3>
+                            <span class="badge">一般的な免許</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="subcategory">
+                                <h4>初回更新者</h4>
+                                <p>年齢問わず <strong>3年間有効</strong></p>
+                            </div>
+                            <div class="subcategory">
+                                <h4>一般運転者</h4>
+                                <ul>
+                                    <li>～70歳：<strong>5年</strong></li>
+                                    <li>71歳：<strong>4年</strong></li>
+                                    <li>72歳～：<strong>3年</strong></li>
+                                </ul>
+                            </div>
+                            <div class="subcategory">
+                                <h4>違反運転者</h4>
+                                <p>年齢問わず <strong>3年間有効</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card gold-card">
+                        <div class="card-header">
+                            <h3>🥇 ゴールド免許</h3>
+                            <span class="badge">優良運転者</span>
+                        </div>
+                        <div class="card-content">
+                            <ul>
+                                <li>～70歳：<strong>5年</strong></li>
+                                <li>71歳：<strong>4年</strong></li>
+                                <li>72歳～：<strong>3年</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="conditions-section">
+                    <div class="conditions-header">
+                        <h3>✨ ゴールド免許の3つの条件</h3>
+                    </div>
+                    <div class="conditions-grid">
+                        <div class="condition-item">
+                            <div class="condition-number">1</div>
+                            <div class="condition-content">
+                                <h4>運転免許証を5年以上継続して保有している</h4>
+                            </div>
+                        </div>
+                        <div class="condition-item">
+                            <div class="condition-number">2</div>
+                            <div class="condition-content">
+                                <h4>誕生日の41日前から過去5年間無事故・無違反である</h4>
+                            </div>
+                        </div>
+                        <div class="condition-item">
+                            <div class="condition-number">3</div>
+                            <div class="condition-content">
+                                <h4>重大違反教唆幇助、道路外致死傷がない</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <div class="detail-card">
+                        <h4>🚗 無事故について</h4>
+                        <ul>
+                            <li>無事故とは<strong>人身事故がないこと</strong>を指します</li>
+                            <li>単独事故や人的被害のない車両同士の事故は、ゴールド免許取得において影響はありません</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <h4>⚠️ 重大違反教唆幇助・道路外致死傷について</h4>
+                        <ul>
+                            <li><strong>重大違反教唆幇助：</strong> 運転者に対して同乗者が重大な交通違反をそそのかす、または違反行為と知りながら止めないこと</li>
+                            <li><strong>道路外致死傷：</strong> 私的に利用される駐車場など、公道以外の場所で人を死傷させる行為</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <h4>📋 区分の判定</h4>
+                        <ul>
+                            <li><strong>初回更新者：</strong> 運転免許歴5年未満かつ初回更新、軽微な違反1回以下</li>
+                            <li><strong>一般運転者：</strong> 運転免許歴5年以上で軽微な違反1回以下</li>
+                            <li><strong>違反運転者：</strong> 軽微な違反2回以上、または重い違反</li>
+                            <li><strong>優良運転者：</strong> 過去5年間無事故・無違反</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 ゴールド免許計算サイト</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
